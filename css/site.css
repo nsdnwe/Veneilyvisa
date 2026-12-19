@@ -3,7 +3,7 @@
   --navy: #0b2545;
   --sea: #13315c;
   --sea-light: #1f4e8c;
-  --sand: #f7f3ea;
+  --sand: #e4eef5; /* pale sea blue (was warm beige) */
   --paper: #ffffff;
   --ink: #16202e;
   --muted: #5b6878;
@@ -24,7 +24,7 @@ body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   color: var(--ink);
-  background: var(--sand);
+  background: linear-gradient(180deg, #eef5f9 0%, #dbe8f1 100%) fixed var(--sand);
   line-height: 1.5;
   min-height: 100vh;
   display: flex;
@@ -48,7 +48,7 @@ button { font: inherit; }
 .top nav a:hover, .top nav a.active { background: rgba(255,255,255,0.12); color: #fff; }
 
 .app { flex: 1; width: 100%; max-width: 980px; margin: 0 auto; padding: 24px 16px 40px; }
-.foot { background: #e9e2d3; color: var(--muted); font-size: 0.85rem; padding: 14px 20px; text-align: center; }
+.foot { background: #cfdfeb; color: var(--muted); font-size: 0.85rem; padding: 14px 20px; text-align: center; }
 .foot p { margin: 0; max-width: 760px; margin-inline: auto; }
 
 /* Home */
