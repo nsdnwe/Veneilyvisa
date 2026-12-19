@@ -68,8 +68,8 @@ button { font: inherit; }
 .card p { margin: 0; color: var(--muted); font-size: 0.95rem; flex: 1; }
 .card .count { font-size: 0.85rem; color: var(--sea-light); font-weight: 600; }
 .home-note { text-align: center; color: var(--muted); font-size: 0.95rem; margin-top: 24px; }
-.section-title { color: var(--navy); font-size: 1.45rem; margin: 26px 0 2px; padding-left: 12px; border-left: 5px solid var(--accent); }
-.section-lead { color: var(--muted); margin: 0 0 12px 17px; }
+.section-title { color: var(--navy); font-size: 1.45rem; margin: 26px 0 2px; }
+.section-lead { color: var(--muted); margin: 0 0 12px; }
 
 /* Quiz */
 .quiz { background: var(--paper); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
