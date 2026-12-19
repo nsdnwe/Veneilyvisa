@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Veneilyvisa – harjoittele vesiliikenteen säännöt</title>
+  <meta name="description" content="Veneilyvisa on ilmainen veneilijän harjoitussivusto: kuka väistää päivällä ja yöllä, miltä puolelta merimerkit ja alukset kierretään. Kuvapohjaiset kysymykset ja animaatiot.">
+  <meta name="theme-color" content="#0b2545">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css?v=20261220e">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#/" aria-label="Veneilyvisa – etusivu">
+      <svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="#ffb703"/>
+        <path d="M14 30 Q19 26 24 30 T34 30" fill="none" stroke="#0b2545" stroke-width="3" stroke-linecap="round"/>
+        <path d="M18 24 L30 24 L27 30 L21 30 Z" fill="#0b2545"/>
+        <rect x="23" y="12" width="2" height="12" fill="#0b2545"/>
+        <path d="M25 13 L33 17 L25 21 Z" fill="#e63946"/>
+      </svg>
+      <span>Veneilyvisa</span>
+    </a>
+    <nav>
+      <a href="#/" data-nav="home">Harjoittele</a>
+      <a href="#/saannot" data-nav="rules">Muistisäännöt</a>
+    </nav>
+  </header>
+
+  <main id="app" class="app" aria-live="polite"></main>
+
+  <footer class="foot">
+    <p><strong>Veneilyvisa</strong> on harjoitussivusto veneilijöille. Se ei korvaa vesiliikenteen sääntöjä, vesiliikennelakia tai merikarttaa. Tuloksia ei tallenneta mihinkään.</p>
+  </footer>
+
+  <script src="js/scenes.js?v=20261220e"></script>
+  <script src="js/questions.js?v=20261220e"></script>
+  <script src="js/sim.js?v=20261220e"></script>
+  <script src="js/app.js?v=20261220e"></script>
+</body>
+</html>
