@@ -122,7 +122,7 @@
         <h1>Harjoittele vesillä liikkumisen säännöt</h1>
         <p>Kuka väistää päivällä ja yöllä? Miltä puolelta viitta tai vastaan tuleva alus kierretään? Vastaa kuvien ja animaatioiden perusteella – saat heti perustelun.</p>
       </section>
-      ${[['sim', 'Simulaatio', 'Aja venettä ja valitse joka tilanteessa: vasemmalle, suoraan, oikealle tai pysähdy. Näet valintasi seurauksen.'], ['quiz', 'Monivalinta', 'Kuvapohjaiset kysymykset aihealueittain, 10 kysymyksen kierroksissa.']].map(([group, title, lead]) => `
+      ${[['quiz', 'Monivalinta', 'Kuvapohjaiset kysymykset aihealueittain, 10 kysymyksen kierroksissa.'], ['sim', 'Simulaatio', 'Aja venettä ja valitse joka tilanteessa: vasemmalle, suoraan, oikealle tai pysähdy. Näet valintasi seurauksen.']].map(([group, title, lead]) => `
       <h2 class="section-title">${title}</h2>
       <p class="section-lead">${lead}</p>
       <section class="cards">
