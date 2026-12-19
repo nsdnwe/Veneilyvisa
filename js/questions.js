@@ -153,6 +153,28 @@
   });
 
   add({
+    id: 'd17', cat: 'day',
+    q: 'Olet moottorivene ja lähestyt edelläsi samaan suuntaan purjeilla kulkevaa purjevenettä A takaapäin. Kumpi väistää?',
+    options: [
+      'Sinä väistät',
+      'A väistää',
+      'Molemmat kääntyvät oikealle',
+      'Kumpikaan ei väistä'
+    ],
+    answer: 0,
+    explain: 'Ohittava alus väistää aina, ja ohittamissääntö pätee myös silloin, kun ohitettava on purjevene. Vaikka konealus muuten väistää purjealusta, tässä väistämisvelvollisuus perustuu ohittamiseen: ohita riittävän kaukaa kummalta puolelta tahansa ja vältä haitallista aallokkoa. Purjevene pitää kurssinsa ja nopeutensa.',
+    rule: 'Säännöt 13 ja 18',
+    scene: {
+      wind: { dir: 90 },
+      boats: [
+        { you: true, x: 110, y: 300, heading: 0, after: 'swerveL', dist: 520, dur: 5 },
+        { label: 'A', kind: 'sail', sail: 'starboard', x: 420, y: 300, heading: 0, after: 'straight', dist: 110, dur: 5 }
+      ],
+      caption: 'Moottorivene ohittaa purjeveneen', afterCaption: 'Sinä ohitat ja väistät riittävän kaukaa; purjevene pitää kurssinsa'
+    }
+  });
+
+  add({
     id: 'd7', cat: 'day',
     q: 'Purjevene A ohittaa sinut takaapäin. Olet moottorivene. Kumpi väistää?',
     options: [
@@ -363,9 +385,9 @@
       'Alus kulkee poispäin – ohitan sen'
     ],
     answer: 0,
-    explain: 'Molemmat sivuvalot yhtä aikaa (punainen vasemmalla, vihreä oikealla) tarkoittavat, että alus tulee kohti. Valkoinen mastovalo niiden yläpuolella kertoo, että kyseessä on konealus. Kaksi konealusta vastakkain: molemmat kääntyvät oikealle.',
+    explain: 'Molemmat sivuvalot yhtä aikaa tarkoittavat, että alus tulee kohti: näet sen keulan, joten sen vihreä oikea kylki on sinun vasemmallasi ja punainen vasen kylki oikeallasi. Valkoinen mastovalo niiden yläpuolella kertoo, että kyseessä on konealus. Kaksi konealusta vastakkain: molemmat kääntyvät oikealle.',
     rule: 'Säännöt 14, 21 ja 23',
-    scene: { type: 'view', lights: [['r', -45, 0], ['g', 45, 0], ['w', 0, -60]], hull: true, caption: 'Mitä näet?' },
+    scene: { type: 'view', lights: [['g', -45, 0], ['r', 45, 0], ['w', 0, -60]], hull: true, caption: 'Mitä näet?' },
     result: {
       night: true,
       boats: [
@@ -457,7 +479,7 @@
     answer: 0,
     explain: 'Purjehtiva purjevene näyttää vain sivuvalot ja perävalon – ei mastovaloa. Pelkät punainen ja vihreä valo tarkoittavat siis vastaan purjehtivaa purjevenettä. Konealus väistää purjealusta. Purjevene voi näyttää sivuvalot myös yhdistettynä kolmivärilyhtynä maston huipussa.',
     rule: 'Säännöt 18 ja 25',
-    scene: { type: 'view', lights: [['r', -40, 0], ['g', 40, 0]], hull: true, caption: 'Punainen ja vihreä, ei valkoista' },
+    scene: { type: 'view', lights: [['g', -40, 0], ['r', 40, 0]], hull: true, caption: 'Punainen ja vihreä, ei valkoista' },
     result: {
       night: true,
       boats: [
@@ -480,7 +502,7 @@
     answer: 0,
     explain: 'Punainen ympäri näkyvä valo valkoisen yläpuolella on kalastusta harjoittavan aluksen (muu kuin troolaus) valo; troolarilla vihreä valkoisen yläpuolella. Kun alus liikkuu, se näyttää myös sivuvalot ja perävalon. Sekä kone- että purjealus väistävät kalastavaa alusta. Luotsialuksen tunnus on päinvastainen: valkoinen punaisen yläpuolella.',
     rule: 'Säännöt 18 ja 26',
-    scene: { type: 'view', lights: [['r', 0, -82], ['w', 0, -52], ['r', -42, 0], ['g', 42, 0]], hull: true, hullW: 80, caption: 'Punainen valkoisen yläpuolella' },
+    scene: { type: 'view', lights: [['r', 0, -82], ['w', 0, -52], ['g', -42, 0], ['r', 42, 0]], hull: true, hullW: 80, caption: 'Punainen valkoisen yläpuolella' },
     result: {
       night: true,
       boats: [

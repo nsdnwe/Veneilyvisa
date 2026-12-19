@@ -392,17 +392,17 @@
         <ul>
           <li><strong>Sivuvalot:</strong> punainen vasemmalla, vihreä oikealla (112,5°). <strong>Perävalo</strong> valkoinen taakse (135°). <strong>Mastovalo</strong> valkoinen eteen (225°) – vain konealuksilla.</li>
           <li><strong>Punainen valo = väistä</strong> (näet aluksen vasemman kyljen, se on oikealla puolellasi). <strong>Vihreä = pidä kurssi</strong>, toinen väistää.</li>
-          <li><strong>Punainen + vihreä + valkoinen</strong> yhtä aikaa: konealus tulee suoraan vastaan. Ilman valkoista: purjevene vastaan.</li>
+          <li><strong>Punainen + vihreä + valkoinen</strong> yhtä aikaa: konealus tulee suoraan vastaan – näet sen keulan, joten vihreä on vasemmallasi ja punainen oikeallasi. Ilman valkoista: purjevene vastaan.</li>
           <li><strong>Yksi valkoinen</strong> valo: perävalo (ohitat) tai ankkurissa oleva alus tai alle 7 m vene.</li>
           <li><strong>Lossi</strong> näyttää yöllä ja huonossa näkyvyydessä kolmea punaista valoa tasasivuisen kolmion muodossa kärki ylöspäin.</li>
         </ul>
         <div class="lights-row">
-          ${lights([['r', -40, 10], ['g', 40, 10], ['w', 0, -40]], 'Konealus vastaan', 'molemmat kääntyvät oikealle')}
-          ${lights([['r', -40, 10], ['g', 40, 10]], 'Purjevene vastaan', 'konealus väistää')}
+          ${lights([['g', -40, 10], ['r', 40, 10], ['w', 0, -40]], 'Konealus vastaan', 'molemmat kääntyvät oikealle')}
+          ${lights([['g', -40, 10], ['r', 40, 10]], 'Purjevene vastaan', 'konealus väistää')}
           ${lights([['r', 0, -30], ['w', 0, 10]], 'Kalastusalus', 'punainen yli valkoisen (troolari: vihreä)')}
           ${lights([['r', 0, -30], ['r', 0, 10]], 'Ohjailukyvytön', 'kaksi punaista')}
           ${lights([['r', 0, -45], ['w', 0, -10], ['r', 0, 25]], 'Rajoitettu ohjailukyky', 'punainen–valkoinen–punainen')}
-          ${lights([['w', 0, -45], ['w', 0, -15], ['r', -40, 25], ['g', 40, 25]], 'Hinaaja', 'kaksi mastovaloa päällekkäin')}
+          ${lights([['w', 0, -45], ['w', 0, -15], ['g', -40, 25], ['r', 40, 25]], 'Hinaaja', 'kaksi mastovaloa päällekkäin')}
           ${lights([['w', 0, -30], ['r', 0, 10]], 'Luotsialus', 'valkoinen yli punaisen')}
           ${lights([['w', 0, 0]], 'Ankkurissa', 'yksi valkoinen ympäri näkyvä')}
           ${lights([['r', 0, -34], ['r', -30, 18], ['r', 30, 18]], 'Lossi', 'kolme punaista kolmiossa, kärki ylös')}
