@@ -184,6 +184,7 @@ button { font: inherit; }
 .rules .tile strong { display: block; color: var(--navy); margin-top: 6px; }
 .rules .tile span { color: var(--muted); }
 .rules .grid.signs .tile svg { background: #e9f3f8; height: 130px; }
+.rules .grid.shapes .tile svg { height: 120px; }
 .lights-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
 .lights-row .tile svg { background: linear-gradient(#050a1a, #0b1a33); }
 .lights-row .tile strong { font-size: 0.9rem; }

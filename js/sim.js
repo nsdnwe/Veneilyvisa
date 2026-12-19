@@ -260,7 +260,7 @@
     const hull = NIGHT ? '#1c2436' : '#9aa5b5', stroke = NIGHT ? '#2e3a55' : '#1d3557', deck = NIGHT ? '#2a3550' : '#c9d2dc';
     let s = `<path d="M-62,-14 L-50,-22 L50,-22 L62,-14 L62,14 L50,22 L-50,22 L-62,14 Z" fill="${hull}" stroke="${stroke}" stroke-width="2"/>`;
     s += `<rect x="-44" y="-16" width="88" height="32" fill="${deck}" stroke="${stroke}" stroke-width="1"/>`;
-    s += `<rect x="-30" y="-10" width="22" height="9" fill="${NIGHT ? '#3a4660' : '#e63946'}"/><rect x="4" y="1" width="22" height="9" fill="${NIGHT ? '#3a4660' : '#1a5fb4'}"/>`;
+    s += `<rect x="-30" y="-10" width="22" height="9" fill="${NIGHT ? '#3a4660' : '#8a96a6'}"/><rect x="4" y="1" width="22" height="9" fill="${NIGHT ? '#3a4660' : '#6f7c8d'}"/>`;
     s += `<rect x="-6" y="-26" width="12" height="52" fill="${NIGHT ? '#2e3a55' : '#6c757d'}"/>`; /* wheelhouse across the middle */
     /* at night and in poor visibility a cable ferry shows three red lights in an equilateral triangle, apex up;
        seen from above they are drawn as a small triangle on the wheelhouse */

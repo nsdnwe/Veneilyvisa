@@ -316,6 +316,7 @@
     setNav('rules');
     const buoy = (sc, name, desc) => `<div class="tile">${Scenes.buoyIcon(sc)}<strong>${esc(name)}</strong><span>${esc(desc)}</span></div>`;
     const lights = (list, name, desc) => `<div class="tile">${Scenes.lightsIcon(list)}<strong>${esc(name)}</strong><span>${esc(desc)}</span></div>`;
+    const shapeTile = (kind, vessel, name, desc) => `<div class="tile">${Scenes.dayShapeIcon(kind, vessel)}<strong>${esc(name)}</strong><span>${esc(desc)}</span></div>`;
     const signTile = (spec, name, desc) => `<div class="tile">${Scenes.signIcon(spec)}<strong>${esc(name)}</strong><span>${esc(desc)}</span></div>`;
     app.innerHTML = `
       <article class="rules">
@@ -333,7 +334,15 @@
           <li><strong>Kapea väylä:</strong> kulje oikeaa reunaa. Alle 20 m vene ja purjevene eivät saa estää alusta, joka voi kulkea vain väylässä.</li>
           <li><strong>Lossi</strong> kulkee vaijerin varassa eikä voi väistää: muut väistävät lossia. Älä aja liikkuvan lossin editse äläkä sen ja rannan välistä – vaijeri on lähellä pintaa. Pysähdy ja odota, että lossi on rannassa.</li>
           <li><strong>Väistö</strong> tehdään ajoissa, selvästi ja riittävän suurena – mieluiten kääntymällä oikealle ja menemällä toisen perän taakse.</li>
+          <li><strong>Päivämerkit</strong> ovat mustia kuvioita mastossa. Ne kertovat, mitä alus tekee ja kuka väistää:</li>
         </ul>
+        <div class="grid signs shapes">
+          ${shapeTile('nuc', 'ship', 'Ohjailukyvytön', 'kaksi palloa – kaikki väistävät')}
+          ${shapeTile('ram', 'ship', 'Rajoitettu ohjailukyky', 'pallo–kuvio–pallo – kaikki väistävät')}
+          ${shapeTile('fishing', 'fish', 'Kalastusalus', 'kartiot kärjet vastakkain – kone- ja purjealus väistävät')}
+          ${shapeTile('cone', 'sail', 'Purjevene moottorilla', 'kartio kärki alas – on konealus')}
+          ${shapeTile('anchor', 'power', 'Ankkurissa', 'yksi pallo – kierrä kaukaa')}
+        </div>
 
         <h2>Merkit ja viitat (IALA A)</h2>
         <ul>

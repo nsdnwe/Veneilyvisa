@@ -93,7 +93,7 @@
       /* cable ferry (lossi): flat double-ended hull with ramps, wheelhouse across the middle */
       s += `<path d="M-62,-14 L-50,-22 L50,-22 L62,-14 L62,14 L50,22 L-50,22 L-62,14 Z" fill="${night ? '#1c2436' : '#9aa5b5'}" stroke="${stroke}" stroke-width="2"/>`;
       s += `<rect x="-44" y="-16" width="88" height="32" fill="${night ? '#2a3550' : '#c9d2dc'}" stroke="${stroke}" stroke-width="1"/>`;
-      s += `<rect x="-30" y="-10" width="22" height="9" fill="${night ? '#3a4660' : '#e63946'}"/><rect x="4" y="1" width="22" height="9" fill="${night ? '#3a4660' : '#1a5fb4'}"/>`;
+      s += `<rect x="-30" y="-10" width="22" height="9" fill="${night ? '#3a4660' : '#8a96a6'}"/><rect x="4" y="1" width="22" height="9" fill="${night ? '#3a4660' : '#6f7c8d'}"/>`;
       s += `<rect x="-6" y="-26" width="12" height="52" fill="${night ? '#2e3a55' : '#6c757d'}"/>`;
     } else if (kind === 'tug') {
       s += `<path d="M32,0 L16,-11 Q-24,-13 -30,-9 L-30,9 Q-24,13 16,11 Z" fill="${night ? '#1c2436' : C.hullTug}" stroke="${stroke}" stroke-width="2"/>`;
@@ -271,6 +271,9 @@
     } else if (kind === 'fish') {
       mastX = 10; mastBase = 10;
       profile = `<path d="M-52,22 L-44,40 L46,40 L56,22 Z" fill="${hull}"/><rect x="-34" y="8" width="24" height="14" fill="${dark}"/><line x1="10" y1="2" x2="40" y2="14" stroke="${dark}" stroke-width="2"/>`;
+    } else if (kind === 'sail') {
+      mastX = 0; mastBase = 28;
+      profile = `<path d="M-48,28 L-40,40 L40,40 L54,28 Z" fill="${hull}"/><path d="M-2,-24 L-2,26 L-40,26 Z" fill="#e9ecef" stroke="${dark}" stroke-width="1.2"/><path d="M4,-18 L4,26 L30,26 Z" fill="#e9ecef" stroke="${dark}" stroke-width="1.2"/>`;
     } else {
       mastX = 0; mastBase = 12;
       profile = `<path d="M-48,26 L-40,40 L40,40 L52,26 Z" fill="${hull}"/><path d="M-24,26 L-18,12 L16,12 L24,26 Z" fill="${dark}"/>`;
@@ -681,6 +684,11 @@
   }
 
   /* Small buoy icon for the rules page. */
+  /* Day signal tile for the rules page: the side-profile card with the shapes on the mast. */
+  function dayShapeIcon(kind, vessel) {
+    return `<svg viewBox="-82 -62 164 124" xmlns="http://www.w3.org/2000/svg">${badgeMarkup({ kind, x: 0, y: 0 }, { x: 0, y: 0, kind: vessel })}</svg>`;
+  }
+
   function buoyIcon(sc) {
     return `<svg viewBox="300 10 200 350" xmlns="http://www.w3.org/2000/svg">${defs(false)}${buoyMarkup(sc, 400, 330, false, true)}</svg>`;
   }
@@ -699,5 +707,5 @@
   }
 
   /* Drawing primitives are shared with the driving simulation (sim.js). */
-  global.Scenes = { render, restart, buoyIcon, lightsIcon, signIcon, flashAnim, boatBody, boatLights, chartMark, signMarkup, badgeMarkup, defs };
+  global.Scenes = { render, restart, buoyIcon, lightsIcon, signIcon, dayShapeIcon, flashAnim, boatBody, boatLights, chartMark, signMarkup, badgeMarkup, defs };
 })(window);
