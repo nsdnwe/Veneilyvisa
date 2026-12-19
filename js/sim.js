@@ -136,12 +136,14 @@
 
 
   /* night-only: vessels known by their lights alone */
-  ev({ id: 'n1', where: 'night', night: true, prompt: 'Edessä näkyy valoja. Miten toimit?',
-    objects: [{ type: 'vessel', kind: 'power', x: 400, y: -130, heading: 300, nightLights: [['r', 6, 0], ['r', -6, 0]], hit: 50, collideText: 'Törmäsit ohjailukyvyttömään alukseen' }], correct: ['left', 'right'],
-    explain: 'Kaksi punaista ympäri näkyvää valoa päällekkäin eikä sivuvaloja: ohjailukyvytön alus, joka ei liiku. Kaikki väistävät sitä – kierrä riittävän kaukaa kummalta puolelta tahansa.', rule: 'Sääntö 27 a' });
-  ev({ id: 'n2', where: 'night', night: true, prompt: 'Edessä näkyy valoja. Miten toimit?',
-    objects: [{ type: 'vessel', kind: 'ship', x: 400, y: -150, heading: 330, nightLights: [['r', 10, 0], ['w', 0, 0], ['r', -10, 0]], hit: 62, collideText: 'Törmäsit työtä tekevään alukseen' }], correct: ['left', 'right'],
-    explain: 'Punainen–valkoinen–punainen päällekkäin: ohjailukyvyltään rajoitettu alus, esimerkiksi ruoppaaja tai kaapelinlaskija. Se ei voi väistää, joten kierrät sen riittävän kaukaa kummalta puolelta tahansa.', rule: 'Sääntö 27 b' });
+  ev({ id: 'n1', night: true, prompt: 'Edessä on alus, joka näyttää päivämerkkiä. Miten toimit?', nightPrompt: 'Edessä näkyy valoja. Miten toimit?',
+    nightExplain: 'Kaksi punaista ympäri näkyvää valoa päällekkäin eikä sivuvaloja: ohjailukyvytön alus, joka ei liiku. Kaikki väistävät sitä – kierrä riittävän kaukaa kummalta puolelta tahansa.',
+    objects: [{ type: 'vessel', kind: 'power', x: 400, y: -130, heading: 300, badge: 'nuc', nightLights: [['r', 6, 0], ['r', -6, 0]], hit: 50, collideText: 'Törmäsit ohjailukyvyttömään alukseen' }], correct: ['left', 'right'],
+    explain: 'Kaksi mustaa palloa päällekkäin: ohjailukyvytön alus, joka ei esimerkiksi konevian vuoksi pysty väistämään. Kaikki muut väistävät sitä – kierrä riittävän kaukaa kummalta puolelta tahansa.', rule: 'Sääntö 27 a' });
+  ev({ id: 'n2', night: true, prompt: 'Edessä on alus, joka näyttää päivämerkkiä. Miten toimit?', nightPrompt: 'Edessä näkyy valoja. Miten toimit?',
+    nightExplain: 'Punainen–valkoinen–punainen päällekkäin: ohjailukyvyltään rajoitettu alus, esimerkiksi ruoppaaja tai kaapelinlaskija. Se ei voi väistää, joten kierrät sen riittävän kaukaa kummalta puolelta tahansa.',
+    objects: [{ type: 'vessel', kind: 'ship', x: 400, y: -150, heading: 330, badge: 'ram', nightLights: [['r', 10, 0], ['w', 0, 0], ['r', -10, 0]], hit: 62, collideText: 'Törmäsit työtä tekevään alukseen' }], correct: ['left', 'right'],
+    explain: 'Pallo–kuvio–pallo päällekkäin: ohjailukyvyltään rajoitettu alus, esimerkiksi ruoppaaja, kaapelinlaskija tai sukellustyötä tekevä alus. Se ei voi väistää, joten kierrät sen riittävän kaukaa kummalta puolelta tahansa.', rule: 'Sääntö 27 b' });
 
 
   /* tug and tow crossing from the right: never pass between tug and tow – wait */
@@ -277,7 +279,7 @@
         /* at night a vessel is known by its lights, by day by its shape and day signal */
         const extra = NIGHT ? Scenes.boatLights({ kind: o.kind, sail: o.sail, lights: o.nightLights }) : '';
         let s = `<g transform="rotate(${o.heading}) scale(${sc})">${body}${extra}</g>`;
-        if (o.badge && !NIGHT) s += Scenes.badgeMarkup({ kind: o.badge, x: 70, y: -60 }, { x: 0, y: 0 });
+        if (o.badge && !NIGHT) s += Scenes.badgeMarkup({ kind: o.badge, x: o.kind === 'ship' ? 170 : 120, y: o.kind === 'ship' ? -100 : -80 }, { x: 0, y: 0, kind: o.kind });
         return s;
       }
       case 'sign': return `<line x1="0" y1="0" x2="-30" y2="0" stroke="#1d3557" stroke-width="2"/><circle cx="-30" cy="0" r="4" fill="#1d3557"/>` + Scenes.signMarkup(o.spec, 0, 0, 72);

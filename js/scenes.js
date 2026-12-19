@@ -246,26 +246,41 @@
     </g>`;
   }
 
-  /* Day shape badge: nuc (2 balls), fishing (2 cones apex together), cone (apex down), anchor (1 ball), ram (ball-diamond-ball).
-     Deliberately unlabelled: the learner has to recall what the shape means. */
+  /* Day signal card: a side profile of the vessel with its day shapes hoisted on the mast, as in the
+     rule-book pictures – nuc (2 balls), ram (ball-diamond-ball), fishing (2 cones apexes together),
+     cone (apex down), anchor (1 ball). Deliberately unlabelled: the learner has to recall the meaning. */
   function badgeMarkup(bd, boat) {
     if (!bd) return '';
     const x = bd.x, y = bd.y;
-    let shapes = '';
-    const ball = cy => `<circle cx="0" cy="${cy}" r="9" fill="${C.black}"/>`;
-    const coneUp = cy => `<path d="M-10,${cy + 9} L10,${cy + 9} L0,${cy - 9} Z" fill="${C.black}"/>`;
-    const coneDown = cy => `<path d="M-10,${cy - 9} L10,${cy - 9} L0,${cy + 9} Z" fill="${C.black}"/>`;
-    const diamond = cy => `<path d="M0,${cy - 10} L9,${cy} L0,${cy + 10} L-9,${cy} Z" fill="${C.black}"/>`;
-    switch (bd.kind) {
-      case 'nuc': shapes = ball(-12) + ball(12); break;
-      case 'fishing': shapes = coneUp(-11) + coneDown(11); break;
-      case 'cone': shapes = coneDown(0); break;
-      case 'anchor': shapes = ball(0); break;
-      case 'ram': shapes = ball(-20) + diamond(0) + ball(20); break;
+    const kind = (boat && boat.kind) || 'power';
+    const hull = '#6c757d', dark = '#495057', ink = C.black;
+    /* shapes are drawn from their top edge downwards: [markup, height] */
+    const ball = t => [`<circle cx="0" cy="${t + 7}" r="7"/>`, 14];
+    const coneDown = t => [`<path d="M-8,${t} L8,${t} L0,${t + 14} Z"/>`, 14];
+    const coneUp = t => [`<path d="M0,${t} L8,${t + 14} L-8,${t + 14} Z"/>`, 14];
+    const diamond = t => [`<path d="M0,${t} L8,${t + 9} L0,${t + 18} L-8,${t + 9} Z"/>`, 18];
+    const seq = { nuc: [ball, ball], ram: [ball, diamond, ball], fishing: [coneDown, coneUp], cone: [coneDown], anchor: [ball] }[bd.kind] || [];
+    const gap = bd.kind === 'fishing' ? 0 : 3; /* fishing cones touch apex to apex */
+    let shapes = '', t = -46;
+    seq.forEach(f => { const [m, h] = f(t); shapes += m; t += h + gap; });
+    /* side profile: hull, superstructure and the mast carrying the shapes */
+    let profile = '', mastX = 0, mastBase = 12;
+    if (kind === 'ship' || kind === 'tug') {
+      mastX = -38; mastBase = 6;
+      profile = `<path d="M-64,20 L-58,40 L58,40 L68,20 Z" fill="${hull}"/><rect x="-52" y="6" width="26" height="14" fill="${dark}"/><rect x="-46" y="-4" width="14" height="10" fill="${dark}"/>`;
+    } else if (kind === 'fish') {
+      mastX = 10; mastBase = 10;
+      profile = `<path d="M-52,22 L-44,40 L46,40 L56,22 Z" fill="${hull}"/><rect x="-34" y="8" width="24" height="14" fill="${dark}"/><line x1="10" y1="2" x2="40" y2="14" stroke="${dark}" stroke-width="2"/>`;
+    } else {
+      mastX = 0; mastBase = 12;
+      profile = `<path d="M-48,26 L-40,40 L40,40 L52,26 Z" fill="${hull}"/><path d="M-24,26 L-18,12 L16,12 L24,26 Z" fill="${dark}"/>`;
     }
     const leader = boat ? `<line x1="${x}" y1="${y}" x2="${boat.x}" y2="${boat.y}" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-dasharray="4 4"/>` : '';
     return `${leader}<g transform="translate(${x},${y})">
-      <rect x="-24" y="-36" width="48" height="72" rx="8" fill="#ffffff" stroke="${C.outline}" stroke-width="2"/>${shapes}</g>`;
+      <rect x="-76" y="-56" width="152" height="108" rx="10" fill="#ffffff" stroke="${C.outline}" stroke-width="2"/>
+      <line x1="-70" y1="40" x2="70" y2="40" stroke="#8ecae6" stroke-width="2"/>${profile}
+      <line x1="${mastX}" y1="${mastBase}" x2="${mastX}" y2="-48" stroke="${dark}" stroke-width="2"/>
+      <g transform="translate(${mastX},0)" fill="${ink}">${shapes}</g></g>`;
   }
 
   /* Official nautical-chart spar symbol (viitan karttamerkki): a vertical stick on a small position

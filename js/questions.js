@@ -255,7 +255,7 @@
     scene: {
       boats: [
         { you: true, x: 110, y: 330, heading: 0, after: 'starboard', dist: 170 },
-        { label: 'A', kind: 'fish', x: 560, y: 110, heading: 90, after: 'straight', dist: 120, dur: 6, badge: { kind: 'fishing', x: 690, y: 110 } }
+        { label: 'A', kind: 'fish', x: 560, y: 110, heading: 90, after: 'straight', dist: 120, dur: 6, badge: { kind: 'fishing', x: 660, y: 110 } }
       ],
       caption: 'Kalastusalus pyydykset vedessä', afterCaption: 'Sinä väistät: käännyt oikealle ja pidät etäisyyttä pyydyksiin'
     }
@@ -276,7 +276,7 @@
     scene: {
       boats: [
         { you: true, x: 110, y: 300, heading: 0, after: 'starboard', dist: 170 },
-        { label: 'A', kind: 'power', scale: 1.3, x: 560, y: 300, heading: 110, still: true, after: 'hold', badge: { kind: 'nuc', x: 690, y: 160 } }
+        { label: 'A', kind: 'power', scale: 1.3, x: 560, y: 300, heading: 110, still: true, after: 'hold', badge: { kind: 'nuc', x: 660, y: 150 } }
       ],
       caption: 'Alus näyttää kahta mustaa palloa', afterCaption: 'Sinä väistät ohjailukyvytöntä alusta selvällä kurssinmuutoksella'
     }
