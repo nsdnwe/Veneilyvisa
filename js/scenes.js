@@ -93,7 +93,6 @@
       /* cable ferry (lossi): flat double-ended hull with ramps, wheelhouse across the middle */
       s += `<path d="M-62,-14 L-50,-22 L50,-22 L62,-14 L62,14 L50,22 L-50,22 L-62,14 Z" fill="${night ? '#1c2436' : '#9aa5b5'}" stroke="${stroke}" stroke-width="2"/>`;
       s += `<rect x="-44" y="-16" width="88" height="32" fill="${night ? '#2a3550' : '#c9d2dc'}" stroke="${stroke}" stroke-width="1"/>`;
-      s += `<rect x="-30" y="-10" width="22" height="9" fill="${night ? '#3a4660' : '#8a96a6'}"/><rect x="4" y="1" width="22" height="9" fill="${night ? '#3a4660' : '#6f7c8d'}"/>`;
       s += `<rect x="-6" y="-26" width="12" height="52" fill="${night ? '#2e3a55' : '#6c757d'}"/>`;
     } else if (kind === 'tug') {
       s += `<path d="M32,0 L16,-11 Q-24,-13 -30,-9 L-30,9 Q-24,13 16,11 Z" fill="${night ? '#1c2436' : C.hullTug}" stroke="${stroke}" stroke-width="2"/>`;
@@ -259,7 +258,7 @@
     const coneDown = t => [`<path d="M-8,${t} L8,${t} L0,${t + 14} Z"/>`, 14];
     const coneUp = t => [`<path d="M0,${t} L8,${t + 14} L-8,${t + 14} Z"/>`, 14];
     const diamond = t => [`<path d="M0,${t} L8,${t + 9} L0,${t + 18} L-8,${t + 9} Z"/>`, 18];
-    const seq = { nuc: [ball, ball], ram: [ball, diamond, ball], fishing: [coneDown, coneUp], cone: [coneDown], anchor: [ball] }[bd.kind] || [];
+    const seq = { nuc: [ball, ball], ferry: [ball, ball], ram: [ball, diamond, ball], fishing: [coneDown, coneUp], cone: [coneDown], anchor: [ball] }[bd.kind] || [];
     const gap = bd.kind === 'fishing' ? 0 : 3; /* fishing cones touch apex to apex */
     let shapes = '', t = -46;
     seq.forEach(f => { const [m, h] = f(t); shapes += m; t += h + gap; });
@@ -271,6 +270,10 @@
     } else if (kind === 'fish') {
       mastX = 10; mastBase = 10;
       profile = `<path d="M-52,22 L-44,40 L46,40 L56,22 Z" fill="${hull}"/><rect x="-34" y="8" width="24" height="14" fill="${dark}"/><line x1="10" y1="2" x2="40" y2="14" stroke="${dark}" stroke-width="2"/>`;
+    } else if (kind === 'ferry') {
+      /* cable ferry: flat double-ended hull with ramps, wheelhouse amidships */
+      mastX = 0; mastBase = 8;
+      profile = `<path d="M-70,28 L-56,40 L56,40 L70,28 L60,22 L-60,22 Z" fill="${hull}"/><rect x="-14" y="8" width="28" height="14" fill="${dark}"/>`;
     } else if (kind === 'sail') {
       mastX = 0; mastBase = 28;
       profile = `<path d="M-48,28 L-40,40 L40,40 L54,28 Z" fill="${hull}"/><path d="M-2,-24 L-2,26 L-40,26 Z" fill="#e9ecef" stroke="${dark}" stroke-width="1.2"/><path d="M4,-18 L4,26 L30,26 Z" fill="#e9ecef" stroke="${dark}" stroke-width="1.2"/>`;

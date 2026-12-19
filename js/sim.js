@@ -83,6 +83,9 @@
   ev({ id: 'a13', night: true, nightExplain: 'Näet edessä vain valkoisen perävalon: kuljet samaan suuntaan ja olet ohittamassa. Ohittava väistää – ohita riittävän kaukaa kummalta puolelta tahansa.', prompt: 'Edelläsi kulkee hitaampi vene samaan suuntaan. Miten toimit?',
     objects: [{ type: 'vessel', kind: 'power', x: 400, y: -40, heading: 270, vy: -55, hit: 46, collideText: 'Törmäsit edellä kulkevan perään' }], correct: ['left', 'right'],
     explain: 'Ohittava väistää aina ja saa valita puolen. Ohita riittävän kaukaa kummalta puolelta tahansa ja vältä haitallista aallokkoa; ohitettava pitää kurssinsa.', rule: 'Sääntö 13' });
+  ev({ id: 'a28', night: true, nightPrompt: 'Edessä näkyy valo. Miten toimit?', nightExplain: 'Näet edessä vain valkoisen perävalon ilman mastovaloa: edelläsi kulkee purjevene samaan suuntaan ja olet ohittamassa. Ohittava väistää aina, myös purjevenettä ohittaessaan – ohita riittävän kaukaa kummalta puolelta tahansa.', prompt: 'Edelläsi kulkee hitaampi alus samaan suuntaan. Miten toimit?',
+    objects: [{ type: 'vessel', kind: 'sail', sail: 'starboard', x: 400, y: -40, heading: 270, vy: -50, nightLights: [['w', -34, 0]], hit: 46, collideText: 'Törmäsit edellä purjehtivan perään' }], correct: ['left', 'right'],
+    explain: 'Purjeet ylhäällä kulkeva purjevene on edelläsi samaan suuntaan, ja sinä olet ohittamassa. Ohittava väistää aina – myös silloin, kun ohitettava on purjevene. Ohita riittävän kaukaa kummalta puolelta tahansa ja vältä aallokkoa; purjevene pitää kurssinsa.', rule: 'Säännöt 13 ja 18' });
   ev({ id: 'a14', night: true, nightPrompt: 'Edessä näkyy valo. Miten toimit?', nightExplain: 'Yksi valkoinen ympäri näkyvä valo, joka ei liiku: ankkurissa oleva alus. Kierrä se riittävän kaukaa kummalta puolelta tahansa.', prompt: 'Edessä on vene ja sen päivämerkki. Miten toimit?',
     objects: [{ type: 'vessel', nightLights: [['w', 0, 0]], kind: 'power', x: 400, y: -130, heading: 300, badge: 'anchor', hit: 46, collideText: 'Törmäsit ankkurissa olevaan veneeseen' }], correct: ['left', 'right'],
     explain: 'Yksi musta pallo on ankkurissa olevan aluksen päivämerkki. Kierrä se kummalta puolelta tahansa riittävän kaukaa – ankkuriketju voi ulottua kauas keulan edelle.', rule: 'Sääntö 30' });
@@ -169,7 +172,7 @@
       { type: 'cable', x: 0, y: -60, x1: 235, x2: 565 }
     ],
     onPass: { obj: 1, unless: ['stop'], text: 'Ajoit liikkuvan lossin vaijeriin' }, correct: ['stop'],
-    explain: 'Rannasta rantaan kulkeva lautta, jonka alla näkyy vaijeri: lossi. Se kulkee vaijerin varassa eikä voi väistää, joten muut väistävät lossia. Älä aja liikkuvan lossin editse äläkä lossin ja rannan välistä – vaijeri nousee lähelle pintaa. Pysähdy ja odota, kunnes lossi on rannassa.',
+    explain: 'Kaksi mustaa palloa päällekkäin ja rannasta rantaan kulkeva lautta, jonka alla näkyy vaijeri: lossi. Se kulkee vaijerin varassa eikä voi väistää, joten muut väistävät lossia. Älä aja liikkuvan lossin editse äläkä lossin ja rannan välistä – vaijeri nousee lähelle pintaa. Pysähdy ja odota, kunnes lossi on rannassa.',
     nightExplain: 'Kolme punaista valoa tasasivuisen kolmion muodossa kärki ylöspäin, kapeikossa rannasta rantaan liikkuen: lossi. Se kulkee vaijerin varassa eikä voi väistää, joten muut väistävät lossia. Älä aja liikkuvan lossin editse äläkä sen ja rannan välistä – vaijeri on lähellä pintaa. Pysähdy ja odota, kunnes lossi on rannassa.',
     rule: 'Vesiliikennelaki – lossi' });
 
@@ -260,7 +263,6 @@
     const hull = NIGHT ? '#1c2436' : '#9aa5b5', stroke = NIGHT ? '#2e3a55' : '#1d3557', deck = NIGHT ? '#2a3550' : '#c9d2dc';
     let s = `<path d="M-62,-14 L-50,-22 L50,-22 L62,-14 L62,14 L50,22 L-50,22 L-62,14 Z" fill="${hull}" stroke="${stroke}" stroke-width="2"/>`;
     s += `<rect x="-44" y="-16" width="88" height="32" fill="${deck}" stroke="${stroke}" stroke-width="1"/>`;
-    s += `<rect x="-30" y="-10" width="22" height="9" fill="${NIGHT ? '#3a4660' : '#8a96a6'}"/><rect x="4" y="1" width="22" height="9" fill="${NIGHT ? '#3a4660' : '#6f7c8d'}"/>`;
     s += `<rect x="-6" y="-26" width="12" height="52" fill="${NIGHT ? '#2e3a55' : '#6c757d'}"/>`; /* wheelhouse across the middle */
     /* at night and in poor visibility a cable ferry shows three red lights in an equilateral triangle, apex up;
        seen from above they are drawn as a small triangle on the wheelhouse */
@@ -273,7 +275,7 @@
       case 'cable': return `<line x1="${o.x1}" y1="0" x2="${o.x2}" y2="0" stroke="${NIGHT ? 'rgba(255,255,255,0.22)' : 'rgba(20,30,50,0.5)'}" stroke-width="2" stroke-dasharray="4 5"/>`;
       case 'mark': return CHART ? `<g transform="scale(1.6)">${Scenes.chartMark({ x: 0, y: 0, kind: o.kind }, false)}</g>` : sparMarkup(o.kind);
       case 'vessel': {
-        if (o.kind === 'ferry') return `<g transform="rotate(${o.heading})">${ferryMarkup()}</g>`;
+        if (o.kind === 'ferry') return `<g transform="rotate(${o.heading})">${ferryMarkup()}</g>` + (NIGHT ? '' : Scenes.badgeMarkup({ kind: 'ferry', x: 170, y: -40 }, { x: 0, y: 0, kind: 'ferry' }));
         const sc = o.kind === 'ship' ? 1 : 1.2;
         const body = Scenes.boatBody({ kind: o.kind, sail: o.sail }, NIGHT);
         /* at night a vessel is known by its lights, by day by its shape and day signal */

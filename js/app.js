@@ -332,7 +332,7 @@
           <li><strong>Purjeveneet keskenään:</strong> eri halssit → paapuurihalssilla (tuuli vasemmalta) oleva väistää. Sama halssi → tuulen puolella oleva väistää.</li>
           <li><strong>Moottorilla kulkeva purjevene</strong> on konealus (päivämerkki: kartio kärki alas).</li>
           <li><strong>Kapea väylä:</strong> kulje oikeaa reunaa. Alle 20 m vene ja purjevene eivät saa estää alusta, joka voi kulkea vain väylässä.</li>
-          <li><strong>Lossi</strong> kulkee vaijerin varassa eikä voi väistää: muut väistävät lossia. Älä aja liikkuvan lossin editse äläkä sen ja rannan välistä – vaijeri on lähellä pintaa. Pysähdy ja odota, että lossi on rannassa.</li>
+          <li><strong>Lossi</strong> kulkee vaijerin varassa eikä voi väistää: muut väistävät lossia. Päivämerkkinä kaksi mustaa palloa päällekkäin. Älä aja liikkuvan lossin editse äläkä sen ja rannan välistä – vaijeri on lähellä pintaa. Pysähdy ja odota, että lossi on rannassa.</li>
           <li><strong>Väistö</strong> tehdään ajoissa, selvästi ja riittävän suurena – mieluiten kääntymällä oikealle ja menemällä toisen perän taakse.</li>
           <li><strong>Päivämerkit</strong> ovat mustia kuvioita mastossa. Ne kertovat, mitä alus tekee ja kuka väistää:</li>
         </ul>
@@ -342,6 +342,7 @@
           ${shapeTile('fishing', 'fish', 'Kalastusalus', 'kartiot kärjet vastakkain – kone- ja purjealus väistävät')}
           ${shapeTile('cone', 'sail', 'Purjevene moottorilla', 'kartio kärki alas – on konealus')}
           ${shapeTile('anchor', 'power', 'Ankkurissa', 'yksi pallo – kierrä kaukaa')}
+          ${shapeTile('ferry', 'ferry', 'Lossi', 'kaksi palloa päällekkäin – muut väistävät')}
         </div>
 
         <h2>Merkit ja viitat (IALA A)</h2>

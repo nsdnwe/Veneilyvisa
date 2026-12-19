@@ -336,14 +336,14 @@
       'Jatkan suoraan, lossi väistää minua'
     ],
     answer: 0,
-    explain: 'Lossi kulkee vaijerin varassa eikä voi väistää, joten muut vesikulkuneuvot väistävät lossia. Liikkuvan lossin editse ei saa ajaa, eikä lossin ja rannan välistä, koska vaijeri nousee lähelle pintaa lossin kummallakin puolella. Pysähdy ja odota, että lossi on kiinni rannassa.',
+    explain: 'Kaksi mustaa palloa päällekkäin on lossin päivämerkki. Lossi kulkee vaijerin varassa eikä voi väistää, joten muut vesikulkuneuvot väistävät lossia. Liikkuvan lossin editse ei saa ajaa, eikä lossin ja rannan välistä, koska vaijeri nousee lähelle pintaa lossin kummallakin puolella. Pysähdy ja odota, että lossi on kiinni rannassa.',
     rule: 'Vesiliikennelaki – lossi',
     scene: {
       land: CHANNEL_LAND,
       extra: '<line x1="250" y1="200" x2="560" y2="200" stroke="rgba(20,30,50,0.5)" stroke-width="2" stroke-dasharray="4 5"/>',
       boats: [
         { you: true, x: 400, y: 440, heading: 270, after: 'hold' },
-        { label: 'Lossi', kind: 'ferry', x: 300, y: 200, heading: 0, after: 'straight', dist: 200, dur: 6 }
+        { label: 'Lossi', kind: 'ferry', x: 300, y: 200, heading: 0, after: 'straight', dist: 200, dur: 6, badge: { kind: 'ferry', x: 300, y: 90 } }
       ],
       caption: 'Vaijerilossi kapeikossa', afterCaption: 'Pysähdyt ja odotat, että lossi on rannassa'
     }
